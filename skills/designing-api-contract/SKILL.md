@@ -3,6 +3,12 @@ name: designing-api-contract
 description: Design a system-organized application API contract from approved Event Model, Spec Kit, or conventional requirements artifacts. Use this whenever a project needs TypeSpec, OpenAPI, REST, MCP, or transport contracts designed or updated, especially when domain/spec contracts must be mapped to HTTP operations without duplicating their models.
 metadata:
   short-description: Design system-organized API bindings
+  last_reviewed: '2026-12-25'
+  review_cadence: quarterly
+  compliance:
+    result: pass
+    checked_by: creating-skills
+    at: '2026-12-25'
 ---
 
 # Designing API Contracts
@@ -46,29 +52,33 @@ When an Event Model project is present, run its generator first—for example,
 `em api generate <model>.em`—then import the generated contract into the system binding. When a
 project uses another source format, use that project's generated or approved contract instead.
 
-For EM 1.22 or newer, prefer the bindable generated shape:
+For EM 1.25 or newer, inspect whether the model opts into `api per-resource` before binding it:
 
 - use generated formatted scalars such as `Uuid` instead of redeclaring identifier types;
-- extend the generated `Commands` and `Views` interfaces when their public operation set matches
-  the application boundary;
-- redeclare inherited operations with HTTP decorators and transport projections as needed;
+- treat each generated interface as the contract for one Event Model context/resource; the generated
+  `Events` interface remains the asynchronous event surface;
+- map each HTTP operation to the generated interface for its owning resource, not to a flat model-wide
+  `Commands` or `Views` interface;
+- extend a generated resource interface only when the HTTP boundary deliberately includes its full
+  public operation set, and redeclare every inherited operation with its HTTP decorators and any
+  transport projection;
+- use an explicit application binding interface when HTTP exposes only a subset, combines resources,
+  or branches to multiple domain operations. Do not partially extend a generated interface: inherited
+  operations can leak into OpenAPI as unbound or incorrectly routed endpoints;
 - derive request projections from generated command payload models (for example,
   `OmitProperties<CreateThing, "ownerId">` when the owner comes from the authenticated principal);
 - use TypeSpec augment decorators for field-level transport metadata instead of copying generated
   models.
 
-Do not expose unrelated generated commands merely to satisfy interface inheritance. If the public
-HTTP boundary intentionally combines or branches domain operations, keep those commands internal
-to the application translation and use an explicit binding interface with traceable mappings.
-Projects on older EM versions should preserve the same ownership and mapping rules, but may need
-named handwritten projections until the generated contract supports payload models and bindable
-interfaces.
+For EM versions before per-resource generation, preserve the same ownership and mapping rules, but
+use the generated `Commands`/`Views` interfaces or named handwritten projections according to the
+installed contract shape. Confirm the actual generated TypeSpec before writing bindings.
 
 ## Workflow
 
 ### 1. Build the system inventory
 
-Group operations by system or bounded context, not by technical layer or one flat API file. Record
+Group operations by system or bounded context/resource, not by technical layer or one flat API file. Record
 for each candidate operation:
 
 | Field | Question |
@@ -84,9 +94,10 @@ TypeSpec project, prefer a self-contained system directory such as
 `typespec/<system>/main.tsp`; keep the repository-level `typespec/main.tsp` as the assembly entry
 point and shared definitions in common files directly under `typespec/`. Group operations in
 named TypeSpec interfaces rather than leaving operations at namespace scope. When a generated
-contract exposes an interface in the same namespace, extend it and redeclare operations where
-HTTP decorators or transport projections are required. Follow the project's existing layout when
-it uses another naming convention.
+contract exposes a per-resource interface in the same namespace, extend it only when all inherited
+operations belong in the HTTP boundary and redeclare them with HTTP decorators. Otherwise, use an
+explicit binding interface and retain traceable mappings to the generated resource operations.
+Follow the project's existing layout when it uses another naming convention.
 
 ### 2. Map operations to source behavior
 
@@ -169,6 +180,8 @@ An Event Model project may have this generated domain contract:
 ```tsp
 namespace Accounts;
 
+// Generated from: model "Accounts" api per-resource
+
 @format("uuid") scalar Uuid extends string;
 
 model CreateAccount {
@@ -176,11 +189,11 @@ model CreateAccount {
   name: string;
 }
 
-interface Commands {
+interface Account {
   op createAccount(payload: CreateAccount): void;
 }
 
-model Account {
+model AccountView {
   id: string;
   name: string;
   status: string;
@@ -198,25 +211,25 @@ namespace Accounts {
    * HTTP decorators or transport projections are required.
    */
   @route("/v1")
-  interface HttpApi extends Commands {
+  interface HttpApi extends Account {
     /**
      * EM mapping:
      * - System: accounts
      * - Slice: create-account
-     * - Command: Commands.createAccount
+     * - Command: Account.createAccount
      * - Projection: ownerId comes from the authenticated principal
-     * - Result: Account
+     * - Result: AccountView
      */
     @route("/accounts")
     @post
     op createAccount(
       @body body: CreateAccountRequest
-    ): Account;
+    ): AccountView;
   }
 }
 ```
 
-This is a valid binding because the HTTP interface extends the generated `Commands` interface while
+This is a valid binding because the HTTP interface extends the generated `Account` resource interface while
 making the transport projection explicit. The application layer still adapts the authenticated
 principal and returns the resulting read model; interface inheritance provides contract linkage,
 not runtime implementation.
