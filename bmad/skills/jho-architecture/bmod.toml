@@ -1,0 +1,32 @@
+[bmod]
+code = "jho"
+version = "0.1.0"
+update_source = "github:jho/dev-toolbox/bmad/skills"
+required_skills = [
+  { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-customize", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-agent-architect", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+]
+pre_install_message = ""
+post_install_message = "Ask jho-architecture to discover your ADR layout and configure Winston."
+
+[[bmod.config_questions]]
+key = "adr_directory"
+prompt = "Which project-relative directory contains architecture decision records?"
+default = ""
+
+[[bmod.config_questions]]
+key = "adr_index"
+prompt = "Which project-relative file indexes the records? Enter none if absent."
+default = "none"
+
+[[bmod.config_questions]]
+key = "adr_naming"
+prompt = "How are ADR files named? Include an example or enter mixed."
+default = "mixed"
+
+[skill]
+
+[skill.help]
+phase = "anytime"
+when = "Configure or verify Winston's architecture decision profile"

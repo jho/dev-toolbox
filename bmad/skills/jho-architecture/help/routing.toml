@@ -1,0 +1,10 @@
+[module]
+role = "Connect Winston to a project's existing architecture decisions."
+not_for = "Writing or accepting architecture decisions."
+rules = ["Use the project's accepted decisions as evidence and identify unresolved choices separately."]
+
+[[routes]]
+kind = "intent"
+when = "Discover ADR conventions or apply, verify or remove Winston's ADR profile"
+recommend = "jho-architecture"
+why = "It checks the project layout and the effective architect customization."
