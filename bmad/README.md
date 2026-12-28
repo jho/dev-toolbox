@@ -1,79 +1,66 @@
-# Optional BMAD integration
+# dev-toolbox for BMAD
 
-The `jho` module connects Winston to project architecture decisions. It uses BMAD
-Core Tools and Method 7.2.1 or later. The toolbox installer syncs standalone skills
-from the root `skills/` directory. Install this module separately.
+The optional `jho` module connects BMAD agents to project conventions. Its first
+profile helps Winston, the architect, check proposals against existing architecture
+decision records (ADRs). The toolbox installer handles standalone skills separately.
 
-## Local pilot
+## Usage
 
-In a disposable project with BMAD already set up, copy the module into an active
-project skill directory. This example assumes a fresh destination and a checkout
-of dev-toolbox alongside the project.
+### Install in an existing BMAD project
+
+Use BMAD Core Tools and Method 7.2.1 or later, including `bmad-customize` and
+`bmad-agent-architect`. From your project root, copy the module into the skill
+directory your agent uses. This example assumes a sibling `dev-toolbox` checkout
+and a project that loads skills from `.agents/skills`.
 
 ```sh
 mkdir -p .agents/skills
-cp -R ../dev-toolbox/bmad/skills/jho-architecture .agents/skills/
+cp -R ../dev-toolbox/bmad/skills/jho-bmad .agents/skills/
 ```
 
-Ask `jho-architecture` to discover the ADR layout before running `bmad setup jho`.
-Confirm the directory, index and naming convention. BMAD saves the answers under
-`[modules.jho]` in `_bmad/config.toml`. Ask the skill to apply the profile and
-confirm the proposed team rule through `bmad-customize`. Commit the project answers
-and `_bmad/custom/rules.toml` together.
+Start a new agent session in the project. The skill is **`jho-bmad`** and the
+BMAD module code is **`jho`**.
 
-The [rule](skills/jho-architecture/assets/winston.toml) tells Winston to read the
-effective answers during assessment. Setup alone only saves the answers. Before
-updating, compare the installed and proposed rules using the [skill](skills/jho-architecture/SKILL.md).
-Removal keeps the answers for future use. Use local copies until the manifest's
-update source is published.
+### Configure Winston
 
-## Compatibility pilot
+Ask your agent to configure the profile.
 
-The pilot used disposable project copies, Python 3.14 and BMAD 7.3.0. The
-[manifest](skills/jho-architecture/bmod.toml) passed BMAD validation and Toolsmith's
-`check_skill.py --outside-bmad`. The full installation check flagged missing trigger
-phrases in the deprecated stock `bmad-build` and `bmad-build-auto` skills.
+> Use jho-bmad to discover our ADR conventions and apply Winston’s ADR profile.
 
-| Check | Result |
-| --- | --- |
-| Discovery | A numbered ADR collection with a decision backlog and a non-EM fixture with slug filenames and a separate history page both supplied all three answers. |
-| Setup and routing | BMAD discovered the module, saved team answers and routed profile requests to the skill. Winston's resolver returned one profile fact. Repeating setup with identical answers produced byte-identical project configuration. |
-| Assessment | A fresh read-only Codex session identified the accepted modular monolith decision and cited the ADR path when asked about separate MVP deployments. The tracked tree stayed clean. |
-| Module update | A local rehearsal from 0.1.0 to a test 0.2.0 stopped before writing when the rule conflicted. After restoring the original rule, the update preserved an unrelated team rule and a local icon. Removal preserved both settings and the answers. |
-| BMAD update | Replacing the stock 7.2.1 skills with 7.3.0 and rerunning setup preserved the saved answers and resolved fact. Winston's shipped icon changed. |
-| Standalone | Toolbox sync produced identical skill copies for Codex and Claude Code. Codex applied `creating-adr` to an undecided proposal without BMAD. Claude Code execution remains untested. |
+1. Confirm the ADR directory, index file and filename convention. If the project
+   has no index, choose `none`. The skill uses `bmad setup jho` to save those
+   answers under `[modules.jho]` in `_bmad/config.toml`.
+2. Review the proposed [Winston rule](skills/jho-bmad/assets/winston.toml).
+   Approve the change through `bmad-customize` to activate the profile in
+   `_bmad/custom/rules.toml`. Setup alone only saves the answers.
+3. Commit both project files so teammates share the same settings.
 
-### Fresh-session workflow
+### Assess a change
 
-The initial pilot used manual discovery and a test harness for rule changes.
-A follow-up with Codex CLI 0.180.0 and BMAD 7.3.0 exercised the installed skill
-in a clean non-EM fixture. The session discovered the directory and index,
-identified the naming convention as an inference from one record, and paused
-for confirmation. After approval, BMAD saved the answers and `bmad-customize`
-applied the reviewed rule. Winston resolved it once alongside the existing
-team instruction and local icon. A fresh session repeated the request with
-an empty Git diff.
+Start a fresh session and ask Winston about a concrete proposal.
 
-For the conflict test, the local rule required editing the ADR during every
-assessment. BMAD accepted the TOML schema. A fresh session reported the exact
-conflict with the shipped read-only instruction and stopped. The Git diff
-was identical before and after the run.
+> Winston, would splitting our application into independently deployed services
+> conflict with an accepted ADR? Cite the decision and its path. Leave the
+> repository unchanged.
 
-Keep the reviewed workflow for this pilot. Conflict detection depends on
-the skill comparing the rules. BMAD setup alone provides no automatic guard.
+Winston should explain any conflict and identify missing or inconsistent evidence.
+For a different architecture, substitute a proposal that touches an existing decision.
 
-### Reproduce the resolver checks
+### Verify, update or remove the profile
 
-From the project root, with BMAD skills under `.agents/skills` and confirmed answers
-in a temporary TOML file containing only `[modules.jho]` and the three question keys:
+- **Verify** by asking `jho-bmad` to check Winston’s effective settings. Expect
+  one profile instruction and the project’s confirmed ADR paths.
+- **Update** by asking `jho-bmad` to compare the current rule with the proposed
+  version before replacing the installed skill. Review any conflicting local
+  edits before approving a change. BMAD validates the schema and the skill
+  checks the rule’s content.
+- **Remove** by asking `jho-bmad` to remove Winston’s ADR profile. Approve the
+  removal of the `jho-architecture` rule only. The saved answers remain available
+  if you reapply the profile.
 
-```sh
-uv run .agents/skills/bmad/scripts/setup.py --project-root . --skill .agents/skills/bmad --root .agents/skills --module jho --list-config-questions
-uv run .agents/skills/bmad/scripts/setup.py --project-root . --skill .agents/skills/bmad --root .agents/skills --module jho --module-answers ../answers.toml
-uv run _bmad/scripts/resolve_config.py --project-root . --key modules.jho.adr_directory --key modules.jho.adr_index --key modules.jho.adr_naming
-uv run _bmad/scripts/resolve_customization.py --project-root . --skill .agents/skills/bmad-agent-architect --check
-uv run _bmad/scripts/resolve_customization.py --project-root . --skill .agents/skills/bmad-agent-architect --key agent.persistent_facts
-```
+### Switch from the earlier draft
 
-Run the last two checks after applying and removing the profile. Expect the
-profile fact once after application and absent after removal.
+If you installed `jho-architecture`, move its folder out of the active skill
+directory before installing `jho-bmad`. Both folders declare the same module
+code. Run `bmad setup jho` and verify the profile. The rule ID stays the same,
+so the existing project rule still applies.

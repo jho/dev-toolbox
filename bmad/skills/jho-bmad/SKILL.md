@@ -1,8 +1,10 @@
 ---
-name: jho-architecture
-description: 'Connects Winston to a project’s architecture decision records. Use when asked to discover ADR conventions, configure, verify, upgrade or remove the Winston ADR profile. For an assessment or an ADR draft, invoke bmad-agent-architect.'
+name: jho-bmad
+description: 'Configures the dev-toolbox integration for BMAD projects. Use when asked to set up the jho module, discover ADR conventions, or apply, verify, upgrade or remove Winston’s ADR profile. For an assessment or an ADR draft, invoke bmad-agent-architect.'
 ---
-# Winston’s ADR profile
+# dev-toolbox for BMAD
+
+The `jho` module provides a profile that connects Winston to the project’s architecture decision records (ADRs).
 
 Work in the current repository. Use its nearest ancestor containing `_bmad/` as {project-root} and this skill’s directory as {skill-root}. In a linked worktree, keep team writes in the current worktree. If BMAD is missing, offer `bmad` setup first.
 
@@ -22,7 +24,7 @@ Reuse valid answers. For missing answers, ask the user to confirm the proposed v
 
 ## Apply, upgrade or remove
 
-Before writing, locate the `jho-architecture` entry in `_bmad/custom/rules.toml`. Compare the entire TOML entry with `assets/winston.toml` by value, including its target and facts. Check personal and team rules and Winston overrides for duplicates or contradictory instructions.
+Read the rule ID from `assets/winston.toml` and look for that ID in `_bmad/custom/rules.toml`. Before writing, compare the entire local entry with the supplied rule by value, including its target and facts. Check personal and team rules and Winston overrides for duplicates or contradictory instructions.
 
 For an upgrade, inspect the proposed release alongside the installed version before replacing it. If the local entry matches neither version, or if the previous version is unavailable and the entry differs from the proposal, report the diff and stop. Also stop on duplicate IDs, conflicting instructions or invalid TOML.
 

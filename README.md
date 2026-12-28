@@ -33,7 +33,7 @@ dev-toolbox/
   references/
 ```
 
-See [bmad/README.md](bmad/README.md) for the optional Winston ADR profile.
+See [bmad/README.md](bmad/README.md) for installing and using the optional BMAD integration.
 See [skills/README.md](skills/README.md) for the current skill index.
 See [plugins/README.md](plugins/README.md) for the current plugin source index.
 See [docs/vendoring.md](docs/vendoring.md) for the subtree + dependency pattern.

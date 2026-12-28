@@ -1,6 +1,6 @@
 [bmod]
 code = "jho"
-version = "0.1.0"
+version = "0.1.1"
 update_source = "github:jho/dev-toolbox/bmad/skills"
 required_skills = [
   { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
@@ -8,7 +8,7 @@ required_skills = [
   { skill = "bmad-agent-architect", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
 ]
 pre_install_message = ""
-post_install_message = "Ask jho-architecture to discover your ADR layout and configure Winston."
+post_install_message = "Ask jho-bmad to apply Winston’s ADR profile using your saved project settings."
 
 [[bmod.config_questions]]
 key = "adr_directory"
@@ -29,4 +29,4 @@ default = "mixed"
 
 [skill.help]
 phase = "anytime"
-when = "Configure or verify Winston's architecture decision profile"
+when = "Set up the dev-toolbox integration or verify Winston's ADR profile"
