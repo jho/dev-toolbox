@@ -1,0 +1,16 @@
+{
+  "name": "dev-toolbox",
+  "owner": {
+    "name": "jho"
+  },
+  "plugins": [
+    {
+      "name": "jho-bmad",
+      "description": "Apply project ADR conventions to BMAD architecture reviews, tickets and implementation.",
+      "source": "./plugins/jho-bmad"
+    }
+  ],
+  "metadata": {
+    "description": "Optional dev-toolbox plugins for Claude Code."
+  }
+}

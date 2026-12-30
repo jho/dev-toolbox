@@ -1,66 +1,119 @@
 # dev-toolbox for BMAD
 
-The optional `jho` module connects BMAD agents to project conventions. Its first
-profile helps Winston, the architect, check proposals against existing architecture
-decision records (ADRs). The toolbox installer handles standalone skills separately.
+The optional `jho` module helps BMAD agents use your project's architecture
+decision records (ADRs). Choose one or more profiles. Each uses the same
+project settings and has its own team rule.
+
+| Profile | When to use it |
+| --- | --- |
+| [Winston](../plugins/jho-bmad/skills/jho-bmad/assets/winston.toml) | Assess a proposal against accepted decisions without editing files. |
+| [Sofia](../plugins/jho-bmad/skills/jho-bmad/assets/sofia.toml) | Flag conflicting ticket requirements or acceptance criteria before marking work ready. |
+| [Amelia](../plugins/jho-bmad/skills/jho-bmad/assets/amelia.toml) | Stop before editing when a requested change conflicts with an accepted decision. |
 
 ## Usage
 
-### Install in an existing BMAD project
+### 1. Install BMAD first
 
-Use BMAD Core Tools and Method 7.2.1 or later, including `bmad-customize` and
-`bmad-agent-architect`. From your project root, copy the module into the skill
-directory your agent uses. This example assumes a sibling `dev-toolbox` checkout
-and a project that loads skills from `.agents/skills`.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for BMAD's
+Python scripts. If you already have [BMAD Core Tools and Method](https://docs.bmad-method.org/start/install-bmad/)
+7.2.1 or later, skip to step 2.
+
+**Codex**
 
 ```sh
-mkdir -p .agents/skills
-cp -R ../dev-toolbox/bmad/skills/jho-bmad .agents/skills/
+codex plugin marketplace add bmad-code-org/bmad-plugins
+codex plugin add bmad-core-tools@bmad
+codex plugin add bmad-method@bmad
 ```
 
-Start a new agent session in the project. The skill is **`jho-bmad`** and the
-BMAD module code is **`jho`**.
+**Claude Code**
 
-### Configure Winston
+```sh
+claude plugin marketplace add bmad-code-org/bmad-plugins
+claude plugin install bmad-core-tools@bmad
+claude plugin install bmad-method@bmad
+```
 
-Ask your agent to configure the profile.
+For a new project, start a session in the project root and ask the `bmad`
+skill to run `bmad setup`. In Claude Code, use `/bmad-core-tools:bmad setup`.
+Answer the setup questions to initialize `_bmad/`.
 
-> Use jho-bmad to discover our ADR conventions and apply Winston’s ADR profile.
+### 2. Install the dev-toolbox plugin
+
+If you previously copied `jho-bmad` or `jho-architecture` into a skills directory,
+move that copy out first. BMAD expects one module named `jho`.
+
+**Codex**
+
+```sh
+codex plugin marketplace add jho/dev-toolbox
+codex plugin add jho-bmad@dev-toolbox
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add jho/dev-toolbox
+claude plugin install jho-bmad@dev-toolbox
+```
+
+For a local checkout, use its absolute path instead of `jho/dev-toolbox` in
+the marketplace command. Start a new session in your BMAD project so the
+client loads the plugin.
+
+### 3. Configure profiles
+
+Ask the `jho-bmad` skill to configure the agents you choose. In Claude Code,
+invoke `/jho-bmad:jho-bmad` or ask in chat.
+
+> Use jho-bmad to discover our ADR conventions and apply the ADR profiles for Sofia and Amelia.
 
 1. Confirm the ADR directory, index file and filename convention. If the project
-   has no index, choose `none`. The skill uses `bmad setup jho` to save those
-   answers under `[modules.jho]` in `_bmad/config.toml`.
-2. Review the proposed [Winston rule](skills/jho-bmad/assets/winston.toml).
-   Approve the change through `bmad-customize` to activate the profile in
+   has no index, choose `none`. BMAD saves the answers under `[modules.jho]`
+   in `_bmad/config.toml`. The skill reuses saved answers or runs `bmad setup jho`
+   for missing ones.
+2. Review the proposed rules for each selected agent.
+   Approve the change through `bmad-customize` to activate the profiles in
    `_bmad/custom/rules.toml`. Setup alone only saves the answers.
 3. Commit both project files so teammates share the same settings.
 
-### Assess a change
+### Use the profiles
 
-Start a fresh session and ask Winston about a concrete proposal.
+Start a fresh session and give the agent a concrete request.
 
-> Winston, would splitting our application into independently deployed services
-> conflict with an accepted ADR? Cite the decision and its path. Leave the
-> repository unchanged.
+- **Winston** — “Would deploying each interface separately conflict with an
+  accepted ADR? Cite the decision and its path.”
+- **Sofia** — “Review this cache ticket for readiness and propose any revisions
+  to the acceptance criteria.”
+- **Amelia** — “Implement the cache lifetime in this ticket.”
 
-Winston should explain any conflict and identify missing or inconsistent evidence.
-For a different architecture, substitute a proposal that touches an existing decision.
+If the ticket specifies 30 minutes and an accepted ADR specifies ten, Sofia
+should cite the decision and mark the criterion unresolved. Amelia should cite
+the same decision and stop before editing. Resolve the conflict by correcting
+the ticket or supplying a superseding decision.
 
-### Verify, update or remove the profile
+### Verify, update or remove a profile
 
-- **Verify** by asking `jho-bmad` to check Winston’s effective settings. Expect
-  one profile instruction and the project’s confirmed ADR paths.
-- **Update** by asking `jho-bmad` to compare the current rule with the proposed
+- **Verify** by asking `jho-bmad` to check the selected agents. Expect one
+  instruction per enabled profile and the project's confirmed ADR paths.
+- **Update** by asking `jho-bmad` to compare the current rules with the proposed
   version before replacing the installed skill. Review any conflicting local
-  edits before approving a change. BMAD validates the schema and the skill
-  checks the rule’s content.
-- **Remove** by asking `jho-bmad` to remove Winston’s ADR profile. Approve the
-  removal of the `jho-architecture` rule only. The saved answers remain available
-  if you reapply the profile.
+  edits before approving changes. New profiles require explicit activation.
+- **Remove** by asking `jho-bmad` to remove a named profile. Approve removal of
+  its rule only. The other profiles and saved answers remain available.
 
-### Switch from the earlier draft
+### Update the plugin
 
-If you installed `jho-architecture`, move its folder out of the active skill
-directory before installing `jho-bmad`. Both folders declare the same module
-code. Run `bmad setup jho` and verify the profile. The rule ID stays the same,
-so the existing project rule still applies.
+Review any local rule edits before upgrading. Refresh the marketplace and
+plugin in your client, then start a new session and run `bmad setup jho`.
+Ask `jho-bmad` to verify the enabled profiles.
+
+```sh
+# Codex
+codex plugin marketplace upgrade dev-toolbox
+codex plugin add jho-bmad@dev-toolbox
+
+# Claude Code
+claude plugin marketplace update dev-toolbox
+claude plugin update jho-bmad@dev-toolbox
+```

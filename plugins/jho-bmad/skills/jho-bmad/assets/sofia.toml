@@ -1,0 +1,8 @@
+[[rules]]
+id = "jho-ticket-adr"
+match = "bmad-agent-po"
+
+[rules.agent]
+persistent_facts = [
+  "Before drafting, refining or validating a ticket, check its requirements and acceptance criteria against the project ADRs. Run uv run \"{project-root}/_bmad/scripts/resolve_config.py\" --project-root \"{project-root}\" --key modules.jho.adr_directory --key modules.jho.adr_index --key modules.jho.adr_naming. Use the index unless set to none and read the relevant records in the configured directory. Check status and supersession in the records. Flag each conflict in the ticket or proposed revision, citing the decision ID and path. Mark the conflicting criterion unresolved and ask the owner to reconcile it before declaring the ticket ready. Report missing or inconsistent evidence instead of assuming approval.",
+]
