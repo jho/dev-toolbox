@@ -1,10 +1,10 @@
 [module]
-role = "Configure dev-toolbox for BMAD projects, starting with Winston's ADR profile."
+role = "Configure dev-toolbox for BMAD projects, with ADR profiles for architecture reviews, tickets and implementation."
 not_for = "Writing or accepting architecture decisions."
 rules = ["Use the project's accepted decisions as evidence and identify unresolved choices separately."]
 
 [[routes]]
 kind = "intent"
-when = "Set up dev-toolbox for BMAD or manage Winston's ADR profile"
+when = "Set up dev-toolbox for BMAD or manage ADR profiles for Winston, Sofia or Amelia"
 recommend = "jho-bmad"
-why = "It checks the project layout and the effective architect customization."
+why = "It checks the project layout and each selected agent’s effective customization."

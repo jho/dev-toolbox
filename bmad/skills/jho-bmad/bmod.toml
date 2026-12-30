@@ -1,14 +1,18 @@
 [bmod]
 code = "jho"
-version = "0.1.1"
+version = "0.2.0"
 update_source = "github:jho/dev-toolbox/bmad/skills"
 required_skills = [
   { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
   { skill = "bmad-customize", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
   { skill = "bmad-agent-architect", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
 ]
+recommended_skills = [
+  { skill = "bmad-agent-po", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-agent-dev", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+]
 pre_install_message = ""
-post_install_message = "Ask jho-bmad to apply Winston’s ADR profile using your saved project settings."
+post_install_message = "Ask jho-bmad to apply ADR profiles for Winston, Sofia or Amelia using your project settings."
 
 [[bmod.config_questions]]
 key = "adr_directory"
@@ -29,4 +33,4 @@ default = "mixed"
 
 [skill.help]
 phase = "anytime"
-when = "Set up the dev-toolbox integration or verify Winston's ADR profile"
+when = "Set up the dev-toolbox integration or manage ADR profiles for Winston, Sofia and Amelia"

@@ -1,10 +1,18 @@
 ---
 name: jho-bmad
-description: 'Configures the dev-toolbox integration for BMAD projects. Use when asked to set up the jho module, discover ADR conventions, or apply, verify, upgrade or remove Winston’s ADR profile. For an assessment or an ADR draft, invoke bmad-agent-architect.'
+description: 'Configures the dev-toolbox integration for BMAD projects. Use when asked to set up the jho module, discover ADR conventions, or apply, verify, upgrade or remove ADR profiles for Winston, Sofia or Amelia. For an architecture assessment or an ADR draft, invoke bmad-agent-architect.'
 ---
 # dev-toolbox for BMAD
 
-The `jho` module provides a profile that connects Winston to the project’s architecture decision records (ADRs).
+The `jho` module connects BMAD agents to the project’s architecture decision records (ADRs). Each profile is optional and uses the same project settings.
+
+| Agent | Installed skill | Rule |
+| --- | --- | --- |
+| Winston | `bmad-agent-architect` | `assets/winston.toml` |
+| Sofia | `bmad-agent-po` | `assets/sofia.toml` |
+| Amelia | `bmad-agent-dev` | `assets/amelia.toml` |
+
+Work only on the requested profiles. Ask which agents to configure if unclear. Check that each selected agent is installed before applying its rule. For removal, use the rule ID even if the agent is no longer installed.
 
 Work in the current repository. Use its nearest ancestor containing `_bmad/` as {project-root} and this skill’s directory as {skill-root}. In a linked worktree, keep team writes in the current worktree. If BMAD is missing, offer `bmad` setup first.
 
@@ -24,19 +32,25 @@ Reuse valid answers. For missing answers, ask the user to confirm the proposed v
 
 ## Apply, upgrade or remove
 
-Read the rule ID from `assets/winston.toml` and look for that ID in `_bmad/custom/rules.toml`. Before writing, compare the entire local entry with the supplied rule by value, including its target and facts. Check personal and team rules and Winston overrides for duplicates or contradictory instructions.
+For each selected agent, read the rule ID from its template and look for that ID in `_bmad/custom/rules.toml`. Before writing, compare the entire local entry with the supplied rule by value, including its target and facts. Check personal and team rules and the selected agents’ overrides for duplicates or contradictory instructions.
 
 For an upgrade, inspect the proposed release alongside the installed version before replacing it. If the local entry matches neither version, or if the previous version is unavailable and the entry differs from the proposal, report the diff and stop. Also stop on duplicate IDs, conflicting instructions or invalid TOML.
 
-- Apply only if missing. On upgrade, replace only a matching previous rule that changed upstream.
+- Apply only if missing. On upgrade, replace only a matching previous rule that changed upstream. Leave new profiles disabled unless requested.
 - To remove, skip discovery and setup. Remove only the matching rule and retain the saved project answers.
 - If already in the requested state, skip writes. Otherwise invoke `bmad-customize` with the exact rule diff for confirmation. Preserve every other entry.
 
 ## Verify
 
-Use Winston’s actual installed skill path for the two checks below. Confirm the schema passes and the profile appears exactly once in the effective facts, or zero times after removal. Check unrelated settings against the original resolution. Report the effective layout, changed files and any remaining conflict.
+Run both checks for each selected agent using its installed skill path. Confirm the schema passes and the profile appears exactly once in the effective facts, or zero times after removal. Check unrelated settings against the original resolution. Report the effective layout, changed files and any remaining conflict.
 
 ```sh
-uv run "{project-root}/_bmad/scripts/resolve_customization.py" --project-root "{project-root}" --skill "<Winston skill path>" --check
-uv run "{project-root}/_bmad/scripts/resolve_customization.py" --project-root "{project-root}" --skill "<Winston skill path>" --key agent
+uv run "{project-root}/_bmad/scripts/resolve_customization.py" --project-root "{project-root}" --skill "<agent skill path>" --check
+uv run "{project-root}/_bmad/scripts/resolve_customization.py" --project-root "{project-root}" --skill "<agent skill path>" --key agent
+```
+
+For Sofia and Amelia, also check the rendered workflow. Confirm the selected instruction appears once and belongs to the intended agent. If the agent is absent after removal, verify that only its rule was removed and report that runtime verification requires the agent.
+
+```sh
+uv run --no-cache "{project-root}/_bmad/scripts/render_skill.py" --project-root "{project-root}" --skill "<agent skill path>" --require-version 2
 ```
