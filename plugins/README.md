@@ -4,6 +4,7 @@ Plugin source packages live here.
 
 Current plugins:
 
+- [jho-bmad](../bmad/README.md) — BMAD integration for Codex and Claude Code
 - [toolbox-catalog-manager](toolbox-catalog-manager/README.md)
 
 Notes:

@@ -1,0 +1,20 @@
+{
+  "name": "dev-toolbox",
+  "interface": {
+    "displayName": "dev-toolbox"
+  },
+  "plugins": [
+    {
+      "name": "jho-bmad",
+      "source": {
+        "source": "local",
+        "path": "./plugins/jho-bmad"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -14,7 +14,7 @@ The `jho` module connects BMAD agents to the project’s architecture decision r
 
 Work only on the requested profiles. Ask which agents to configure if unclear. Check that each selected agent is installed before applying its rule. For removal, use the rule ID even if the agent is no longer installed.
 
-Work in the current repository. Use its nearest ancestor containing `_bmad/` as {project-root} and this skill’s directory as {skill-root}. In a linked worktree, keep team writes in the current worktree. If BMAD is missing, offer `bmad` setup first.
+Work in the current repository. Use its nearest ancestor containing `_bmad/` as {project-root} and this skill’s directory as {skill-root}. In a linked worktree, keep team writes in the current worktree. If BMAD is missing, offer `bmad` setup first. When invoking setup, include the plugin’s `skills/` directory (the parent of {skill-root}) as a `--root` alongside the active BMAD skill roots.
 
 ## Discover and confirm
 

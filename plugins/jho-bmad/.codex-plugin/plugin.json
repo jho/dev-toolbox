@@ -1,0 +1,16 @@
+{
+  "name": "jho-bmad",
+  "version": "0.2.0",
+  "description": "Apply project ADR conventions to BMAD architecture reviews, tickets and implementation.",
+  "author": {
+    "name": "jho"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "dev-toolbox for BMAD",
+    "shortDescription": "Check proposed changes against project ADRs",
+    "longDescription": "Apply project ADR conventions to BMAD architecture reviews, tickets and implementation.",
+    "developerName": "jho",
+    "category": "Developer Tools"
+  }
+}

@@ -1,15 +1,15 @@
 [bmod]
 code = "jho"
 version = "0.2.0"
-update_source = "github:jho/dev-toolbox/bmad/skills"
+update_source = "plugin:jho-bmad"
 required_skills = [
-  { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-customize", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-agent-architect", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad", version = "7.2.1", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-customize", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-agent-architect", source = "plugin:bmad-method" },
 ]
 recommended_skills = [
-  { skill = "bmad-agent-po", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
-  { skill = "bmad-agent-dev", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-agent-po", source = "plugin:bmad-method" },
+  { skill = "bmad-agent-dev", source = "plugin:bmad-method" },
 ]
 pre_install_message = ""
 post_install_message = "Ask jho-bmad to apply ADR profiles for Winston, Sofia or Amelia using your project settings."

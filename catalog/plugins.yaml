@@ -44,3 +44,29 @@ items:
     status: source
     notes:
       - Example plugin for managing this catalog via AI.
+  - name: jho-bmad
+    kind: plugin
+    description: Apply project architecture decisions to BMAD reviews, tickets and implementation
+    surfaces:
+      - codex
+      - claude
+    source:
+      type: local
+      path: plugins/jho-bmad
+    install:
+      codex:
+        command: codex plugin marketplace add jho/dev-toolbox && codex plugin add jho-bmad@dev-toolbox
+        note: Install bmad-core-tools and bmad-method first. See bmad/README.md.
+      claude:
+        command: claude plugin marketplace add jho/dev-toolbox && claude plugin install jho-bmad@dev-toolbox
+        note: Install bmad-core-tools and bmad-method first. See bmad/README.md.
+    update:
+      codex:
+        command: codex plugin marketplace upgrade dev-toolbox && codex plugin add jho-bmad@dev-toolbox
+      claude:
+        command: claude plugin marketplace update dev-toolbox && claude plugin update jho-bmad@dev-toolbox
+    dependencies:
+      - uv
+      - bmad-core-tools
+      - bmad-method
+    status: source
