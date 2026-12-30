@@ -1,15 +1,15 @@
 {
   "name": "jho-bmad",
-  "version": "0.2.0",
-  "description": "Apply project ADR conventions to BMAD architecture reviews, tickets and implementation.",
+  "version": "0.3.0",
+  "description": "Connect BMAD agents to project ADRs and design or verify API contracts from approved requirements.",
   "author": {
     "name": "jho"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "dev-toolbox for BMAD",
-    "shortDescription": "Check proposed changes against project ADRs",
-    "longDescription": "Apply project ADR conventions to BMAD architecture reviews, tickets and implementation.",
+    "shortDescription": "Check ADRs and API contracts",
+    "longDescription": "Connect BMAD agents to project ADRs and design or verify API contracts from approved requirements.",
     "developerName": "jho",
     "category": "Developer Tools"
   }

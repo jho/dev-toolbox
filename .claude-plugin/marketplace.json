@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "jho-bmad",
-      "description": "Apply project ADR conventions to BMAD architecture reviews, tickets and implementation.",
+      "description": "Connect BMAD agents to project ADRs and design or verify API contracts from approved requirements.",
       "source": "./plugins/jho-bmad"
     }
   ],

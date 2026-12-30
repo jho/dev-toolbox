@@ -4,7 +4,7 @@ description: 'Configures the dev-toolbox integration for BMAD projects. Use when
 ---
 # dev-toolbox for BMAD
 
-The `jho` module connects BMAD agents to the project’s architecture decision records (ADRs). Each profile is optional and uses the same project settings.
+Use this skill to connect BMAD agents to the project’s architecture decision records (ADRs). For API bindings and verification, invoke `jho-api-contract`. Each profile is optional and uses the same project settings.
 
 | Agent | Installed skill | Rule |
 | --- | --- | --- |

@@ -1,0 +1,31 @@
+[bmod]
+code = "jho"
+version = "0.3.0"
+update_source = "plugin:jho-bmad"
+skills = ["jho-bmad", "jho-api-contract"]
+required_skills = [
+  { skill = "bmad", version = "7.2.1", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-customize", source = "plugin:bmad-core-tools" },
+  { skill = "bmad-agent-architect", source = "plugin:bmad-method" },
+]
+recommended_skills = [
+  { skill = "bmad-agent-po", source = "plugin:bmad-method" },
+  { skill = "bmad-agent-dev", source = "plugin:bmad-method" },
+]
+pre_install_message = ""
+post_install_message = "Use jho-bmad to configure ADR profiles and jho-api-contract to design or verify an API contract."
+
+[[bmod.config_questions]]
+key = "adr_directory"
+prompt = "Which project-relative directory contains architecture decision records?"
+default = ""
+
+[[bmod.config_questions]]
+key = "adr_index"
+prompt = "Which project-relative file indexes the records? Enter none if absent."
+default = "none"
+
+[[bmod.config_questions]]
+key = "adr_naming"
+prompt = "How are ADR files named? Include an example or enter mixed."
+default = "mixed"

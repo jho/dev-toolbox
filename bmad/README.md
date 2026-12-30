@@ -1,8 +1,9 @@
 # dev-toolbox for BMAD
 
-The optional `jho` module helps BMAD agents use your project's architecture
-decision records (ADRs). Choose one or more profiles. Each uses the same
-project settings and has its own team rule.
+The `jho-bmad` plugin brings dev-toolbox workflows into BMAD projects. Use
+`jho-api-contract` for API design and verification. Use `jho-bmad` to enable
+one or more architecture decision record (ADR) profiles. Each profile uses
+the same project settings and has its own team rule.
 
 | Profile | When to use it |
 | --- | --- |
@@ -61,7 +62,23 @@ For a local checkout, use its absolute path instead of `jho/dev-toolbox` in
 the marketplace command. Start a new session in your BMAD project so the
 client loads the plugin.
 
-### 3. Configure profiles
+### 3. Design or verify an API contract
+
+The API skill works with an approved ticket or specification and the project's
+existing API tooling. It works independently of ADR profile activation. In
+Claude Code, invoke `/jho-bmad:jho-api-contract` or ask in chat.
+
+> Winston, use jho-api-contract to design the API binding for this ticket.
+> Map each operation to the approved requirement and flag any gaps in ownership.
+
+> Amelia, use jho-api-contract to verify the implementation against the approved
+> binding. Report evidence for each operation and check generated artifacts for drift.
+
+For a design review, ask for the mapping in chat. To create the binding, ask
+Winston to author it and regenerate the API artifacts. If the owning system or
+behavior is unresolved, settle that decision first.
+
+### 4. Configure ADR profiles (optional)
 
 Ask the `jho-bmad` skill to configure the agents you choose. In Claude Code,
 invoke `/jho-bmad:jho-bmad` or ask in chat.
