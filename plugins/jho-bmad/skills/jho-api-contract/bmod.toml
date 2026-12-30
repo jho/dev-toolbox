@@ -1,8 +1,0 @@
-[skill]
-bmod = "bmod-jho"
-source = "plugin:jho-bmad"
-
-[skill.help]
-phase = "anytime"
-when = "Design a system API binding from approved requirements or verify an implementation against its contract"
-not_when = "Discussing API options before the behavior is approved"

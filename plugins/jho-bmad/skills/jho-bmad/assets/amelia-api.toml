@@ -1,0 +1,8 @@
+[[rules]]
+id = "jho-api-verification"
+match = "bmad-agent-dev"
+
+[rules.agent]
+persistent_facts = [
+  "When implementing or verifying an API operation, invoke the installed designing-api-contract skill and use its mapping and validation guidance against the approved binding. Trace each operation to the handler, authorization checks and tests. Report evidence and gaps per operation. For verification alone, compare regenerated artifacts in a temporary directory and leave project files untouched. If the skill is unavailable, stop and ask for the dev-toolbox skill to be installed.",
+]

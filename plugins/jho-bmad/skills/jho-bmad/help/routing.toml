@@ -1,0 +1,10 @@
+[module]
+role = "Configure dev-toolbox for BMAD projects, with ADR and API contract profiles."
+not_for = "Writing or accepting architecture decisions."
+rules = ["Use the project's accepted decisions as evidence and identify unresolved choices separately."]
+
+[[routes]]
+kind = "intent"
+when = "Set up dev-toolbox for BMAD or manage ADR or API contract profiles"
+recommend = "jho-bmad"
+why = "It checks prerequisites and verifies each selected agent’s effective customization."
