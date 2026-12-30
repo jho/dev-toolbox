@@ -46,7 +46,7 @@ items:
       - Example plugin for managing this catalog via AI.
   - name: jho-bmad
     kind: plugin
-    description: Apply project architecture decisions to BMAD reviews, tickets and implementation
+    description: Apply project ADRs and design or verify API contracts in BMAD
     surfaces:
       - codex
       - claude

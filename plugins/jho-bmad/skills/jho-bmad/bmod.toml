@@ -1,6 +1,6 @@
 [bmod]
 code = "jho"
-version = "0.2.0"
+version = "0.3.0"
 update_source = "plugin:jho-bmad"
 required_skills = [
   { skill = "bmad", version = "7.2.1", source = "plugin:bmad-core-tools" },
@@ -12,7 +12,7 @@ recommended_skills = [
   { skill = "bmad-agent-dev", source = "plugin:bmad-method" },
 ]
 pre_install_message = ""
-post_install_message = "Ask jho-bmad to apply ADR profiles for Winston, Sofia or Amelia using your project settings."
+post_install_message = "Ask jho-bmad to configure ADR or API contract profiles. API profiles use the standalone designing-api-contract skill."
 
 [[bmod.config_questions]]
 key = "adr_directory"
@@ -33,4 +33,4 @@ default = "mixed"
 
 [skill.help]
 phase = "anytime"
-when = "Set up the dev-toolbox integration or manage ADR profiles for Winston, Sofia and Amelia"
+when = "Set up the dev-toolbox integration or manage ADR and API contract profiles"

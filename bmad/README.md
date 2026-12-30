@@ -1,14 +1,15 @@
 # dev-toolbox for BMAD
 
-The optional `jho` module helps BMAD agents use your project's architecture
-decision records (ADRs). Choose one or more profiles. Each uses the same
-project settings and has its own team rule.
+The `jho-bmad` plugin connects BMAD agents to dev-toolbox workflows. Enable
+the profiles you need. Each has its own team rule.
 
 | Profile | When to use it |
 | --- | --- |
-| [Winston](../plugins/jho-bmad/skills/jho-bmad/assets/winston.toml) | Assess a proposal against accepted decisions without editing files. |
-| [Sofia](../plugins/jho-bmad/skills/jho-bmad/assets/sofia.toml) | Flag conflicting ticket requirements or acceptance criteria before marking work ready. |
-| [Amelia](../plugins/jho-bmad/skills/jho-bmad/assets/amelia.toml) | Stop before editing when a requested change conflicts with an accepted decision. |
+| [Winston — ADRs](../plugins/jho-bmad/skills/jho-bmad/assets/winston.toml) | Assess a proposal against accepted decisions without editing files. |
+| [Sofia — ADRs](../plugins/jho-bmad/skills/jho-bmad/assets/sofia.toml) | Flag conflicting ticket requirements or acceptance criteria before marking work ready. |
+| [Amelia — ADRs](../plugins/jho-bmad/skills/jho-bmad/assets/amelia.toml) | Stop before editing when a requested change conflicts with an accepted decision. |
+| [Winston — API design](../plugins/jho-bmad/skills/jho-bmad/assets/winston-api.toml) | Design or review an API binding from approved requirements. |
+| [Amelia — API verification](../plugins/jho-bmad/skills/jho-bmad/assets/amelia-api.toml) | Verify implementation and generated artifacts against the binding. |
 
 ## Usage
 
@@ -61,7 +62,34 @@ For a local checkout, use its absolute path instead of `jho/dev-toolbox` in
 the marketplace command. Start a new session in your BMAD project so the
 client loads the plugin.
 
-### 3. Configure profiles
+### 3. Enable API contracts (optional)
+
+Install the standalone [designing-api-contract](../skills/designing-api-contract/SKILL.md)
+skill in the same client. If you already use dev-toolbox, run `dev-toolbox update`
+to refresh your skills. Otherwise, from a dev-toolbox checkout run the installer
+for your client.
+
+```sh
+# Codex
+./install.sh --surface codex
+
+# Claude Code
+./install.sh --surface claude
+```
+
+Start a new session in the project and ask:
+
+> Use jho-bmad to enable API design for Winston and API verification for Amelia.
+
+Review the proposed rules through `bmad-customize` and commit
+`_bmad/custom/rules.toml`. These profiles work independently of ADR setup.
+In a new session, ask the agents directly:
+
+> Winston, design an API binding for this approved ticket.
+
+> Amelia, verify the implementation against the approved binding.
+
+### 4. Configure ADR profiles (optional)
 
 Ask the `jho-bmad` skill to configure the agents you choose. In Claude Code,
 invoke `/jho-bmad:jho-bmad` or ask in chat.

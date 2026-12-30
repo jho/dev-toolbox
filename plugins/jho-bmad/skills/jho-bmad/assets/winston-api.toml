@@ -1,0 +1,8 @@
+[[rules]]
+id = "jho-api-design"
+match = "bmad-agent-architect"
+
+[rules.agent]
+persistent_facts = [
+  "When asked to design or review an application API binding, invoke the installed designing-api-contract skill before proposing routes or editing files. Use the approved ticket or specification as the source. For a review, report the mapping and gaps in chat. If the skill is unavailable, stop and ask for the dev-toolbox skill to be installed.",
+]

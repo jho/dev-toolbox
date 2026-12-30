@@ -11,7 +11,7 @@ This directory is the source of truth for dev-toolbox-managed tools and installa
 ## Current entries
 
 - `em` - first non-marketplace example; vendored from upstream and installed via `dev-toolbox update`
-- `jho-bmad` - optional BMAD profiles for architecture reviews, tickets and implementation
+- `jho-bmad` - optional BMAD ADR profiles and API contract workflows
 - `toolbox-catalog-manager` - catalog manager plugin example for Codex and Claude flows
 
 ## Conventions
