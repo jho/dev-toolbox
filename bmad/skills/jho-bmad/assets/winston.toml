@@ -1,0 +1,8 @@
+[[rules]]
+id = "jho-architecture"
+match = "bmad-agent-architect"
+
+[rules.agent]
+persistent_facts = [
+  "For architecture assessments, run uv run \"{project-root}/_bmad/scripts/resolve_config.py\" --project-root \"{project-root}\" --key modules.jho.adr_directory --key modules.jho.adr_index --key modules.jho.adr_naming. Use the index unless set to none and read the relevant records in the configured directory. Check status and supersession in the records. Cite the decision ID and path, explain any conflict and identify uncertainties. Report missing or inconsistent evidence. Keep assessments read-only.",
+]
